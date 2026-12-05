@@ -9,7 +9,7 @@ try {
         $current = Get-Content -Raw -LiteralPath $currentFile | ConvertFrom-Json
         if ($current.release -eq $release) { exit 0 }
     }
-    $releaseInfo = gh api "repos/o-codify/clipforge/releases/tags/media-$release" 2>$null | ConvertFrom-Json
+    $releaseInfo = gh api "repos/xndevapp/clipforge/releases/tags/media-$release" 2>$null | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0) { exit 0 }
     if ($CheckOnly) { exit 10 }
     $releaseRoot = Join-Path $RuntimeHome "releases\$release"
@@ -23,7 +23,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'GitHub authentication unavailable' }
     foreach ($name in @('clipforge-media.zip', 'clipforge-media.zip.sha256')) {
         $asset = @($releaseInfo.assets | Where-Object name -eq $name)
-        if ($asset.Count -ne 1 -or $asset[0].url -notmatch '^https://api.github.com/repos/o-codify/clipforge/releases/assets/\d+$') { throw 'Invalid prepared release asset' }
+        if ($asset.Count -ne 1 -or $asset[0].url -notmatch '^https://api.github.com/repos/xndevapp/clipforge/releases/assets/\d+$') { throw 'Invalid prepared release asset' }
         # Keep the token off the command line and do not forward it to redirect hosts.
         $curlConfig = 'url = "' + $asset[0].url + '"' + "`n" +
             'header = "Accept: application/octet-stream"' + "`n" +
